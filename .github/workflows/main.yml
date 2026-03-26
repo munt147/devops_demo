@@ -1,0 +1,16 @@
+name: CI/CD Flask App
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Lấy code về
+      uses: actions/checkout@v3
+
+    - name: Build Docker
+      run: docker build -t devops-demo .
